@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanukanti Nikitha — AI & Data Science</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&family=Anton+SC&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+:root{
+  --bg:#09090f;
+  --surface:#111118;
+  --surface2:#18181f;
+  --violet:#7C3AED;
+  --violet-light:#A78BFA;
+  --violet-glow:rgba(124,58,237,0.35);
+  --white:#ffffff;
+  --muted:#71717a;
+  --border:rgba(255,255,255,0.07);
+  --text:#e4e4e7;
+}
+
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  overflow-x:hidden;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 48px;
+  background:rgba(9,9,15,0.6);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-pill{
+  background:var(--violet);
+  color:#fff;
+  font-size:13px;font-weight:600;
+  padding:8px 22px;border-radius:100px;
+  letter-spacing:0.2px;
+}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{
+  font-size:13px;font-weight:400;
+  color:var(--muted);text-decoration:none;
+  transition:color 0.2s;letter-spacing:0.2px;
+}
+.nav-links a:hover{color:#fff;}
+
+/* ── HERO ── */
+.hero{
+  position:relative;
+  width:100%;height:100vh;
+  min-height:600px;
+  overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+
+/* radial glow behind name */
+.hero-glow{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:600px;height:600px;
+  background:radial-gradient(circle, var(--violet-glow) 0%, transparent 70%);
+  pointer-events:none;
+  z-index:1;
+}
+
+/* giant name */
+.hero-name{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  z-index:2;
+  padding:0 44px 0px;
+  line-height:0.88;
+  pointer-events:none;
+  user-select:none;
+  white-space:nowrap;
+}
+.hero-name span{
+  font-family:'Anton SC',sans-serif;
+  font-size:clamp(60px,10.5vw,155px);
+  letter-spacing:4px;
+  display:block;
+  background:linear-gradient(135deg,#fff 40%,rgba(167,139,250,0.7) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  text-transform:uppercase;
+}
+
+/* avatar circle (placeholder since no photo) */
+.hero-photo{
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:3;
+  width:340px;
+  height:480px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  pointer-events:none;
+}
+.avatar-circle{
+  width:260px;height:260px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#7C3AED 0%,#4F46E5 50%,#2563EB 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:88px;
+  color:rgba(255,255,255,0.9);
+  letter-spacing:2px;
+  box-shadow:0 0 80px rgba(124,58,237,0.5),0 0 160px rgba(124,58,237,0.2);
+  margin-bottom:0;
+}
+
+/* bottom overlay for text legibility */
+.hero-bottom-overlay{
+  position:absolute;
+  bottom:0;left:0;right:0;height:55%;
+  background:linear-gradient(to top, rgba(9,9,15,0.85) 0%, transparent 100%);
+  z-index:2;
+}
+
+/* top overlay */
+.hero-top-overlay{
+  position:absolute;
+  top:0;left:0;right:0;height:30%;
+  background:linear-gradient(to bottom, rgba(9,9,15,0.7) 0%, transparent 100%);
+  z-index:2;
+}
+
+/* left side copy */
+.hero-left-copy{
+  position:absolute;
+  left:48px;bottom:100px;
+  z-index:10;
+  max-width:280px;
+}
+.hero-left-copy p{
+  font-size:14px;
+  color:rgba(255,255,255,0.55);
+  line-height:1.7;
+  margin-bottom:24px;
+}
+.social-row{display:flex;gap:12px;}
+.social-btn{
+  width:36px;height:36px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:rgba(255,255,255,0.6);
+  text-decoration:none;
+  transition:all 0.2s;
+  background:rgba(255,255,255,0.04);
+}
+.social-btn:hover{border-color:var(--violet);color:#fff;background:rgba(124,58,237,0.2);}
+
+/* right side copy */
+.hero-right-copy{
+  position:absolute;
+  right:48px;bottom:100px;
+  z-index:10;
+  max-width:240px;
+  text-align:right;
+}
+.hero-right-copy p{
+  font-size:13px;
+  color:rgba(255,255,255,0.5);
+  line-height:1.7;
+  margin-bottom:20px;
+}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--violet);
+  color:#fff;
+  padding:13px 24px;
+  border-radius:100px;
+  font-size:13px;font-weight:600;
+  text-decoration:none;
+  transition:all 0.2s;
+  box-shadow:0 0 24px rgba(124,58,237,0.4);
+}
+.cta-btn:hover{background:#6D28D9;box-shadow:0 0 36px rgba(124,58,237,0.6);}
+.cta-arrow{
+  width:22px;height:22px;
+  background:rgba(255,255,255,0.2);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;
+}
+
+/* badge */
+.hero-badge{
+  position:absolute;
+  top:90px;right:48px;
+  z-index:10;
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+  border-radius:100px;
+  padding:8px 16px;
+  font-size:11px;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;
+  color:rgba(255,255,255,0.6);
+}
+.badge-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#4ade80;
+  box-shadow:0 0 8px #4ade80;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.5);}}
+
+/* scroll hint */
+.scroll-hint{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  z-index:10;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,0.25);
+}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,255,255,0.2),transparent);}
+
+/* ── SHARED SECTION STYLES ── */
+section{padding:96px 48px;max-width:1100px;margin:0 auto;}
+.sec-label{
+  font-size:10px;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;color:var(--violet-light);
+  margin-bottom:12px;display:flex;align-items:center;gap:12px;
+}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.sec-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(44px,6vw,72px);
+  letter-spacing:1px;line-height:0.95;
+  margin-bottom:48px;color:#fff;
+}
+
+/* ── EXPERIENCE ── */
+.exp-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:36px;
+  display:flex;gap:28px;align-items:flex-start;
+  transition:border-color 0.2s,box-shadow 0.2s;
+  margin-bottom:20px;
+}
+.exp-card:hover{
+  border-color:rgba(124,58,237,0.4);
+  box-shadow:0 0 40px rgba(124,58,237,0.08);
+}
+.exp-icon{
+  width:52px;height:52px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+  background:rgba(124,58,237,0.12);
+  border:1px solid rgba(124,58,237,0.2);
+}
+.exp-body{flex:1;}
+.exp-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;letter-spacing:0.5px;margin-bottom:4px;
+}
+.exp-meta{font-size:12px;color:var(--violet-light);margin-bottom:12px;font-weight:500;letter-spacing:0.3px;}
+.exp-desc{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.75;}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.tag{
+  font-size:11px;padding:4px 12px;border-radius:6px;
+  background:rgba(124,58,237,0.1);
+  color:var(--violet-light);
+  border:1px solid rgba(124,58,237,0.2);
+  font-weight:500;
+}
+
+/* ── PROJECTS ── */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:24px;
+}
+.project-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  transition:all 0.25s;
+  cursor:pointer;
+}
+.project-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(124,58,237,0.4);
+  box-shadow:0 20px 60px rgba(0,0,0,0.4),0 0 0 1px rgba(124,58,237,0.1);
+}
+.project-stripe{height:4px;background:linear-gradient(90deg,var(--violet),var(--violet-light));}
+.project-body{padding:28px;}
+.project-emoji{font-size:32px;margin-bottom:14px;display:block;}
+.project-type{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--violet-light);margin-bottom:8px;}
+.project-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;letter-spacing:0.5px;margin-bottom:10px;
+}
+.project-desc{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7;margin-bottom:20px;}
+.project-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:600;color:var(--violet-light);
+  text-decoration:none;transition:gap 0.2s;
+}
+.project-link:hover{gap:10px;}
+
+/* ── SKILLS ── */
+.skills-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+}
+.skill-group-title{
+  font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:2px;color:var(--muted);
+  margin-bottom:24px;padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+}
+.skill-row{display:flex;align-items:center;margin-bottom:18px;}
+.skill-name{font-size:14px;font-weight:500;min-width:160px;color:var(--text);}
+.skill-track{
+  flex:1;height:3px;
+  background:rgba(255,255,255,0.06);
+  border-radius:100px;overflow:hidden;
+  margin:0 14px;
+}
+.skill-fill{
+  height:100%;border-radius:100px;
+  background:linear-gradient(90deg,var(--violet),var(--violet-light));
+  width:0%;
+  transition:width 1.3s cubic-bezier(0.4,0,0.2,1);
+}
+.skill-pct{font-size:11px;color:var(--muted);min-width:30px;text-align:right;}
+
+/* ── CERTIFICATIONS ── */
+.certs-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+}
+.cert-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;padding:22px;
+  display:flex;gap:14px;align-items:flex-start;
+  transition:border-color 0.2s;
+}
+.cert-card:hover{border-color:rgba(124,58,237,0.35);}
+.cert-icon{
+  width:42px;height:42px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  background:rgba(124,58,237,0.12);
+  border:1px solid rgba(124,58,237,0.2);
+}
+.cert-issuer{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:4px;}
+.cert-name{font-size:14px;font-weight:500;color:var(--text);line-height:1.4;}
+
+/* ── ACTIVITIES ── */
+.act-list{}
+.act-item{
+  display:flex;gap:28px;align-items:flex-start;
+  padding:28px 0;
+  border-bottom:1px solid var(--border);
+}
+.act-item:first-child{border-top:1px solid var(--border);}
+.act-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:44px;color:rgba(255,255,255,0.07);
+  line-height:1;min-width:52px;flex-shrink:0;
+}
+.act-title{font-size:17px;font-weight:600;margin-bottom:6px;color:#fff;}
+.act-desc{font-size:14px;color:rgba(255,255,255,0.45);line-height:1.7;}
+
+/* ── CONTACT ── */
+.contact-outer{padding:96px 48px;max-width:1100px;margin:0 auto;}
+.contact-box{
+  background:var(--surface);
+  border:1px solid rgba(124,58,237,0.25);
+  border-radius:28px;
+  padding:72px 64px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.contact-box::before{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(124,58,237,0.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+.contact-box::after{
+  content:'NK';
+  position:absolute;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:280px;letter-spacing:8px;
+  color:rgba(255,255,255,0.02);
+  right:-30px;bottom:-40px;
+  line-height:1;pointer-events:none;
+}
+.contact-box .sec-label{justify-content:center;margin-bottom:20px;}
+.contact-box .sec-label::after{display:none;}
+.contact-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(40px,5vw,64px);
+  letter-spacing:1px;line-height:0.95;
+  margin-bottom:16px;
+}
+.contact-desc{font-size:15px;color:rgba(255,255,255,0.4);line-height:1.7;margin-bottom:40px;}
+.contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+.c-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 24px;border-radius:100px;
+  font-size:13px;font-weight:500;text-decoration:none;
+  transition:all 0.2s;
+}
+.c-btn-primary{background:var(--violet);color:#fff;box-shadow:0 0 24px rgba(124,58,237,0.3);}
+.c-btn-primary:hover{background:#6D28D9;box-shadow:0 0 40px rgba(124,58,237,0.5);}
+.c-btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);}
+.c-btn-ghost:hover{border-color:rgba(124,58,237,0.5);color:#fff;}
+
+footer{
+  text-align:center;padding:28px 48px;
+  border-top:1px solid var(--border);
+  font-size:12px;color:var(--muted);letter-spacing:0.5px;
+}
+
+/* ── EDUCATION ── */
+.edu-item{
+  position:relative;
+  margin-bottom:32px;
+  padding-left:28px;
+}
+.edu-dot{
+  position:absolute;
+  left:-40px;top:20px;
+  width:12px;height:12px;
+  border-radius:50%;
+  background:var(--violet);
+  border:2px solid var(--bg);
+  box-shadow:0 0 12px rgba(124,58,237,0.6);
+}
+.edu-card{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:32px 36px;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.edu-card:hover{
+  border-color:rgba(124,58,237,0.4);
+  box-shadow:0 0 40px rgba(124,58,237,0.08);
+}
+.edu-period{
+  font-size:11px;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;color:var(--violet-light);
+  margin-bottom:8px;
+}
+.edu-degree{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:24px;letter-spacing:0.5px;
+  color:#fff;margin-bottom:6px;
+}
+.edu-school{
+  font-size:14px;font-weight:500;
+  color:rgba(255,255,255,0.55);
+  margin-bottom:14px;
+}
+.edu-desc{
+  font-size:14px;color:rgba(255,255,255,0.45);
+  line-height:1.75;
+}
+
+/* animations */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  nav{padding:16px 24px;}
+  .hero-name span{font-size:18vw;}
+  .hero-left-copy,.hero-right-copy{display:none;}
+  section,footer{padding:64px 24px;}
+  .skills-grid{grid-template-columns:1fr;}
+  .contact-box{padding:48px 28px;}
+  .contact-outer{padding:64px 24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-pill">Home</span>
+  <ul class="nav-links">
+    <li><a href="#experience">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Work / Portfolio</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-top-overlay"></div>
+  <div class="hero-bottom-overlay"></div>
+
+  <!-- open to work badge -->
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    Open to Work
+  </div>
+
+
+
+  <!-- left copy -->
+  <div class="hero-left-copy">
+    <p>AI & Data Science student building intelligent systems, exploring generative AI, and turning data into decisions.</p>
+
+  </div>
+
+  <!-- right copy -->
+  <div class="hero-right-copy">
+    <p>Merging AI research with real-world problem solving — systems that don't just look smart, they perform intelligently.</p>
+    <a class="cta-btn" href="#contact">
+      Let's Talk
+      <span class="cta-arrow">↗</span>
+    </a>
+  </div>
+
+  <!-- BIG NAME behind everything -->
+  <div class="hero-name">
+    <span>Kanukanti Nikitha</span>
+  </div>
+
+
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label reveal">Experience</div>
+  <div class="sec-title reveal">Internships &<br>Programs</div>
+
+  <div class="exp-card reveal">
+    <div class="exp-icon">☁️</div>
+    <div class="exp-body">
+      <div class="exp-title">Google Cloud Generative AI Virtual Intern</div>
+      <div class="exp-meta">AICTE – EduSkills Foundation · 8-Week Program · 2025</div>
+      <p class="exp-desc">Selected for the AICTE–EduSkills Virtual Internship in Google Cloud Generative AI — an industry-oriented program covering cutting-edge AI technologies, cloud tools, real-world AI-driven solutions, and hands-on assessments. Bridged academics with industry requirements through structured learning and project work.</p>
+      <div class="tags">
+        <span class="tag">Google Cloud</span>
+        <span class="tag">Generative AI</span>
+        <span class="tag">AICTE</span>
+        <span class="tag">EduSkills</span>
+        <span class="tag">Cloud Computing</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-card reveal">
+    <div class="exp-icon">🌐</div>
+    <div class="exp-body">
+      <div class="exp-title">Web Development Competitor — Webverse 1.0</div>
+      <div class="exp-meta">iTechnos Club, Anurag University · Competition · 2024</div>
+      <p class="exp-desc">Participated in Webverse 1.0, a dynamic web development competition featuring coding challenges, innovative problem-solving, and building real-world web solutions under competitive conditions.</p>
+      <div class="tags">
+        <span class="tag">Web Development</span>
+        <span class="tag">Problem Solving</span>
+        <span class="tag">Team Collaboration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background:var(--surface);max-width:none;padding:96px 0;">
+  <div style="max-width:1100px;margin:0 auto;padding:0 48px;">
+    <div class="sec-label reveal">Education</div>
+    <div class="sec-title reveal">Academic Journey</div>
+
+    <div style="position:relative;padding-left:32px;">
+      <!-- vertical timeline line -->
+      <div style="position:absolute;left:0;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--violet),rgba(124,58,237,0.1));border-radius:2px;"></div>
+
+      <!-- University -->
+      <div class="edu-item reveal">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-period">2024 – Present</div>
+          <div class="edu-degree">B.Tech — Artificial Intelligence & Data Science</div>
+          <div class="edu-school">🎓 Anurag University, Hyderabad</div>
+          <p class="edu-desc">Specializing in AI, machine learning, deep learning, and data science. Actively participating in internships, competitions, and research projects — applying classroom knowledge to real-world intelligent systems.</p>
+          <div class="tags" style="margin-top:14px;">
+            <span class="tag">Artificial Intelligence</span>
+            <span class="tag">Data Science</span>
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Cloud Computing</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Intermediate -->
+      <div class="edu-item reveal" style="transition-delay:0.1s;">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-period">2022 – 2024</div>
+          <div class="edu-degree">Intermediate Education — MPC</div>
+          <div class="edu-school">📘 Narayana Junior College, Moosarambagh, Hyderabad</div>
+          <p class="edu-desc">Completed Intermediate education with a focus on Mathematics, Physics, and Chemistry. Developed strong analytical and problem-solving skills that laid the foundation for pursuing engineering and AI at the undergraduate level.</p>
+          <div class="tags" style="margin-top:14px;">
+            <span class="tag">Mathematics</span>
+            <span class="tag">Physics</span>
+            <span class="tag">Chemistry</span>
+            <span class="tag">Narayana Junior College</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- School -->
+      <div class="edu-item reveal" style="transition-delay:0.2s;">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-period">Graduated 2022</div>
+          <div class="edu-degree">Board of Secondary Education — Telangana (BSE)</div>
+          <div class="edu-school">🏫 Sri Sathya Sai Vidya Vihar High School</div>
+          <p class="edu-desc">Completed secondary education with active participation in sports and extracurricular activities. Secured 3rd Prize in Throwball and participated in the Critical Thinking Assessment by Gray Matters India — building a strong foundation in teamwork, creativity, and analytical thinking.</p>
+          <div class="tags" style="margin-top:14px;">
+            <span class="tag">BSE Telangana</span>
+            <span class="tag">Throwball — 3rd Prize</span>
+            <span class="tag">Critical Thinking</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="max-width:none;padding:96px 0;">
+  <div style="max-width:1100px;margin:0 auto;padding:0 48px;">
+    <div class="sec-label reveal">Projects</div>
+    <div class="sec-title reveal">What I've Built</div>
+
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-stripe"></div>
+        <div class="project-body">
+          <span class="project-emoji">🚦</span>
+          <div class="project-type">AI · Algorithms · Smart City</div>
+          <div class="project-title">AI-Based Smart Traffic Management System</div>
+          <p class="project-desc">Dynamically adjusts traffic signal timings using real-time AI predictions. Features congestion classification, multi-intersection coordination, Dijkstra/BFS-based graph optimization, emergency vehicle priority override, and a live simulation dashboard.</p>
+          <div class="tags" style="margin-bottom:20px;">
+            <span class="tag">Java</span>
+            <span class="tag">AI Prediction</span>
+            <span class="tag">BFS / Dijkstra</span>
+          </div>
+          <a class="project-link" href="https://github.com/nikithakanukanti" target="_blank">View on GitHub →</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal" style="transition-delay:0.1s;">
+        <div class="project-stripe" style="background:linear-gradient(90deg,#2563EB,#7C3AED);"></div>
+        <div class="project-body">
+          <span class="project-emoji">☁️</span>
+          <div class="project-type">Generative AI · Cloud</div>
+          <div class="project-title">Google Cloud GenAI Internship Projects</div>
+          <p class="project-desc">Real-world assessments and hands-on projects completed as part of the AICTE–EduSkills 8-Week Google Cloud Generative AI program — exploring LLMs, prompt engineering, and cloud-native AI pipelines.</p>
+          <div class="tags" style="margin-bottom:20px;">
+            <span class="tag">Google Cloud</span>
+            <span class="tag">Generative AI</span>
+            <span class="tag">Prompt Engineering</span>
+          </div>
+          <a class="project-link" href="#contact">Learn more →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label reveal">Skills</div>
+  <div class="sec-title reveal">Technical Toolkit</div>
+
+  <div class="skills-grid">
+    <div class="reveal">
+      <div class="skill-group-title">AI & Machine Learning</div>
+      <div class="skill-row">
+        <span class="skill-name">Machine Learning</span>
+        <div class="skill-track"><div class="skill-fill" data-w="80"></div></div>
+        <span class="skill-pct">80%</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Generative AI</span>
+        <div class="skill-track"><div class="skill-fill" data-w="75"></div></div>
+        <span class="skill-pct">75%</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Prompt Engineering</span>
+        <div class="skill-track"><div class="skill-fill" data-w="78"></div></div>
+        <span class="skill-pct">78%</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Data Science</span>
+        <div class="skill-track"><div class="skill-fill" data-w="72"></div></div>
+        <span class="skill-pct">72%</span>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.1s;">
+      <div class="skill-group-title">Programming & Tools</div>
+      <div class="skill-row">
+        <span class="skill-name">Python</span>
+        <div class="skill-track"><div class="skill-fill" data-w="82"></div></div>
+        <span class="skill-pct">82%</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Java</span>
+        <div class="skill-track"><div class="skill-fill" data-w="70"></div></div>
+        <span class="skill-pct">70%</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Google Cloud Platform</span>
+        <div class="skill-track"><div class="skill-fill" data-w="68"></div></div>
+        <span class="skill-pct">68%</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Cybersecurity</span>
+        <div class="skill-track"><div class="skill-fill" data-w="60"></div></div>
+        <span class="skill-pct">60%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section style="padding-top:0;">
+  <div class="sec-label reveal">Credentials</div>
+  <div class="sec-title reveal">Certifications</div>
+
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <div class="cert-icon">☁️</div>
+      <div>
+        <div class="cert-issuer">AICTE · EduSkills · Google</div>
+        <div class="cert-name">Google Cloud Generative AI Virtual Internship</div>
+      </div>
+    </div>
+    <div class="cert-card reveal" style="transition-delay:0.08s;">
+      <div class="cert-icon">🧠</div>
+      <div>
+        <div class="cert-issuer">Simplilearn · SkillUp</div>
+        <div class="cert-name">Introduction to Prompt Engineering</div>
+      </div>
+    </div>
+    <div class="cert-card reveal" style="transition-delay:0.16s;">
+      <div class="cert-icon">🤖</div>
+      <div>
+        <div class="cert-issuer">Simplilearn · SkillUp</div>
+        <div class="cert-name">Machine Learning for Beginners</div>
+      </div>
+    </div>
+    <div class="cert-card reveal" style="transition-delay:0.24s;">
+      <div class="cert-icon">🔐</div>
+      <div>
+        <div class="cert-issuer">HP LIFE</div>
+        <div class="cert-name">Cybersecurity Awareness</div>
+      </div>
+    </div>
+    <div class="cert-card reveal" style="transition-delay:0.32s;">
+      <div class="cert-icon">🎨</div>
+      <div>
+        <div class="cert-issuer">GDSC · Anurag University</div>
+        <div class="cert-name">Certificate of Participation — Generative AI Image Generating Models</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section style="background:var(--surface);max-width:none;padding:96px 0;">
+  <div style="max-width:1100px;margin:0 auto;padding:0 48px;">
+    <div class="sec-label reveal">Activities</div>
+    <div class="sec-title reveal">Beyond the Classroom</div>
+
+    <div class="act-list">
+      <div class="act-item reveal">
+        <div class="act-num">01</div>
+        <div>
+          <div class="act-title">Essence of Lens 2025 — Photography & Cinematography Workshop</div>
+          <p class="act-desc">3-day workshop by the Clickcadets Photography Club at Anurag University. Learned visual storytelling, composition, and cinematic framing under mentorship from Asutosh Kashyap.</p>
+        </div>
+      </div>
+      <div class="act-item reveal">
+        <div class="act-num">02</div>
+        <div>
+          <div class="act-title">Critical Thinking Assessment — Gray Matters India</div>
+          <p class="act-desc">Completed a structured analytical reasoning evaluation — building the data-driven decision-making foundation essential for AI work.</p>
+        </div>
+      </div>
+      <div class="act-item reveal">
+        <div class="act-num">03</div>
+        <div>
+          <div class="act-title">Throwball — 3rd Prize · Sri Sathya Sai Vidya Vihar High School</div>
+          <p class="act-desc">Secured 3rd place representing the school in Throwball. Graduated 2022, Board of Secondary Education, Telangana.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-outer" id="contact">
+  <div class="contact-box reveal">
+    <div class="sec-label" style="justify-content:center;margin-bottom:20px;">
+      Let's Connect
+    </div>
+    <div class="contact-title">Open to Internships<br>& Collaborations</div>
+    <p class="contact-desc">Whether it's an AI project, internship opportunity,<br>or just a conversation about technology — I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a class="c-btn c-btn-primary" href="mailto:24eg106a28@anurag.edu.in">✉️ Send an email</a>
+      <a class="c-btn c-btn-ghost" href="https://www.linkedin.com/in/kanukanti-nikitha-314018356/" target="_blank">💼 LinkedIn</a>
+      <a class="c-btn c-btn-ghost" href="https://github.com/nikithakanukanti" target="_blank">🐙 GitHub</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Kanukanti Nikitha &nbsp;·&nbsp; Anurag University &nbsp;·&nbsp; Hyderabad, India &nbsp;·&nbsp; 2025
+</footer>
+
+<script>
+  // ── 1. SCROLL REVEAL + SKILL BARS ──
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        e.target.querySelectorAll('.skill-fill').forEach(b => {
+          setTimeout(() => b.style.width = b.dataset.w + '%', 200);
+        });
+      }
+    });
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  // ── 2. TYPEWRITER on hero subtitle ──
+  const lines = [
+    'AI & Data Science Student.',
+    'Generative AI Explorer.',
+    'Building Intelligent Systems.'
+  ];
+  const heroP = document.querySelector('.hero-left-copy p');
+  if(heroP){
+    let li=0, ci=0, deleting=false;
+    heroP.textContent='';
+    heroP.style.borderRight='2px solid rgba(167,139,250,0.8)';
+    heroP.style.paddingRight='3px';
+    function type(){
+      const cur = lines[li];
+      if(!deleting){
+        heroP.textContent = cur.slice(0,++ci);
+        if(ci===cur.length){ deleting=true; setTimeout(type,1600); return; }
+      } else {
+        heroP.textContent = cur.slice(0,--ci);
+        if(ci===0){ deleting=false; li=(li+1)%lines.length; setTimeout(type,400); return; }
+      }
+      setTimeout(type, deleting?45:80);
+    }
+    setTimeout(type,800);
+  }
+
+  // ── 3. FLOATING PARTICLES on hero ──
+  const hero = document.querySelector('.hero');
+  if(hero){
+    const canvas = document.createElement('canvas');
+    canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;';
+    hero.prepend(canvas);
+    const ctx = canvas.getContext('2d');
+    let W,H,dots=[];
+    function resize(){ W=canvas.width=hero.offsetWidth; H=canvas.height=hero.offsetHeight; }
+    resize();
+    window.addEventListener('resize',resize);
+    for(let i=0;i<55;i++) dots.push({
+      x:Math.random()*W, y:Math.random()*H,
+      r:Math.random()*1.8+0.4,
+      dx:(Math.random()-0.5)*0.3,
+      dy:(Math.random()-0.5)*0.3,
+      o:Math.random()*0.5+0.1
+    });
+    function drawDots(){
+      ctx.clearRect(0,0,W,H);
+      dots.forEach(d=>{
+        ctx.beginPath();
+        ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
+        ctx.fillStyle=`rgba(167,139,250,${d.o})`;
+        ctx.fill();
+        d.x+=d.dx; d.y+=d.dy;
+        if(d.x<0||d.x>W) d.dx*=-1;
+        if(d.y<0||d.y>H) d.dy*=-1;
+      });
+      // draw connecting lines
+      dots.forEach((a,i)=>{
+        dots.slice(i+1).forEach(b=>{
+          const dist=Math.hypot(a.x-b.x,a.y-b.y);
+          if(dist<120){
+            ctx.beginPath();
+            ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+            ctx.strokeStyle=`rgba(124,58,237,${0.15*(1-dist/120)})`;
+            ctx.lineWidth=0.5;
+            ctx.stroke();
+          }
+        });
+      });
+      requestAnimationFrame(drawDots);
+    }
+    drawDots();
+  }
+
+  // ── 4. MOUSE GLOW TRAIL on hero ──
+  const glow = document.querySelector('.hero-glow');
+  if(glow){
+    document.querySelector('.hero').addEventListener('mousemove',e=>{
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      glow.style.transition='transform 0.3s ease';
+      glow.style.transform=`translate(calc(${x}px - 50%), calc(${y}px - 50%))`;
+      glow.style.left='0'; glow.style.top='0';
+    });
+  }
+
+  // ── 5. STAGGER children of cert + project grids ──
+  document.querySelectorAll('.certs-grid, .projects-grid').forEach(grid=>{
+    Array.from(grid.children).forEach((child,i)=>{
+      child.style.transitionDelay = (i*0.08)+'s';
+    });
+  });
+
+  // ── 6. CARD TILT on project cards ──
+  document.querySelectorAll('.project-card,.cert-card,.exp-card,.edu-card').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-0.5;
+      const y=(e.clientY-r.top)/r.height-0.5;
+      card.style.transform=`perspective(600px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave',()=>{
+      card.style.transform='';
+      card.style.transition='transform 0.4s ease';
+    });
+  });
+
+  // ── 7. HERO NAME letter-by-letter entrance ──
+  const nameSpan = document.querySelector('.hero-name span');
+  if(nameSpan){
+    const text = nameSpan.textContent;
+    nameSpan.innerHTML = text.split('').map((ch,i)=>
+      `<span style="display:inline-block;opacity:0;transform:translateY(40px);transition:opacity 0.5s ${i*0.03}s,transform 0.5s ${i*0.03}s">${ch==' '?'&nbsp;':ch}</span>`
+    ).join('');
+    setTimeout(()=>{
+      nameSpan.querySelectorAll('span').forEach(s=>{
+        s.style.opacity='1'; s.style.transform='translateY(0)';
+      });
+    },300);
+  }
+
+  // ── 8. SMOOTH SCROLL for nav links ──
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const target=document.querySelector(a.getAttribute('href'));
+      if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); }
+    });
+  });
+</script>
+</body>
+</html>
